@@ -1,0 +1,20 @@
+## 👵 Care360 – Senior Care Companion
+
+Care360 is a web-based application designed to support elderly people with:
+- 💊 Medicine reminders
+- 🩺 Routine health check alerts
+- 🚨 Emergency assistance
+- 🧠 Games & mental wellness
+- 👨‍👩‍👧 Caregiver connectivity
+
+### 🛠 Tech Stack
+- Django
+- HTML, CSS, JavaScript
+- SQLite
+- GitHub (Team collaboration)
+
+### 🚀 How to Run
+```bash
+git clone https://github.com/ruchaakadam/Care360.git
+cd Care360
+python3 manage.py runserver
