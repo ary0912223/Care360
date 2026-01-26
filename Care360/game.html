@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Senior Games Collection</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); }
+        h1 { color: white; font-size: 3em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .game-btn { display: block; margin: 30px auto; padding: 25px 40px; font-size: 28px; 
+                    background: white; border: none; border-radius: 20px; cursor: pointer; 
+                    box-shadow: 0 8px 16px rgba(0,0,0,0.2); transition: all 0.3s; }
+        .game-btn:hover { transform: scale(1.05); background: #ffd93d; }
+        .instructions { background: rgba(255,255,255,0.9); margin: 40px auto; padding: 20px; 
+                       border-radius: 15px; max-width: 600px; font-size: 20px; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>🧩 Games for Seniors</h1>
+    
+    <a href="games/tictactoe.py" download>
+        <button class="game-btn">🎮 Tic-Tac-Toe</button>
+    </a>
+    
+    <a href="games/memory_game.py" download>
+        <button class="game-btn">🧠 Memory Match</button>
+    </a>
+    
+    <a href="games/number_guessing.py" download>
+        <button class="game-btn">🔢 Number Guessing</button>
+    </a>
+    
+    <div class="instructions">
+        <h3>📱 How to Play:</h3>
+        <p>1️⃣ <strong>Click any button above</strong> to download<br>
+        2️⃣ Open Terminal/Command Prompt<br>
+        3️⃣ Type: <code>python tictactoe.py</code> (or <code>memory_game.py</code> or <code>number_guessing.py</code>)<br>
+        4️⃣ <strong>Enjoy! 🎉</strong></p>
+    </div>
+</body>
+</html>
