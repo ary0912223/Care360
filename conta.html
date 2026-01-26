@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Elderly SOS Emergency System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f7ff;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #1a4ed8;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            width: 250px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 240px;
+        }
+        #output {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚨 Elderly SOS Emergency System</h1>
+
+<button onclick="showHelplines()">View Emergency Helpline Numbers</button><br>
+<button onclick="addContact()">Add Emergency Contact</button><br>
+<button onclick="showContacts()">View Emergency Contacts</button><br>
+<button onclick="sendSOS()">Send SOS Alert</button>
+
+<div id="output"></div>
+
+<script>
+    // Emergency helplines
+    const emergencyHelplines = {
+        "Ambulance": "108",
+        "Police": "112",
+        "Fire Brigade": "101",
+        "Senior Citizen Helpline": "14567",
+        "Mental Health Helpline": "14416"
+    };
+
+    // Personal contacts
+    let personalContacts = [];
+
+    function showHelplines() {
+        let output = "<h3>Emergency Helplines</h3>";
+        for (let key in emergencyHelplines) {
+            output += `${key}: ${emergencyHelplines[key]}<br>`;
+        }
+        document.getElementById("output").innerHTML = output;
+    }
+
+    function addContact() {
+        let name = prompt("Enter contact name:");
+        let phone = prompt("Enter phone number:");
+
+        if (name && phone) {
+            personalContacts.push({ name, phone });
+            alert("✅ Contact added successfully");
+        }
+    }
+
+    function showContacts() {
+        let output = "<h3>Personal Emergency Contacts</h3>";
+
+        if (personalContacts.length === 0) {
+            output += "No contacts added yet.";
+        } else {
+            personalContacts.forEach((c, i) => {
+                output += `${i + 1}. ${c.name} - ${c.phone}<br>`;
+            });
+        }
+
+        document.getElementById("output").innerHTML = output;
+    }
+
+    function sendSOS() {
+        let output = "🚨 <b>SOS ALERT ACTIVATED</b> 🚨<br><br>";
+
+        if (personalContacts.length === 0) {
+            output += "No personal contacts found.<br>";
+        } else {
+            personalContacts.forEach(c => {
+                output += `SOS sent to ${c.name} (${c.phone})<br>`;
+            });
+        }
+
+        output += "<br><b>Emergency Helplines:</b><br>";
+        for (let key in emergencyHelplines) {
+            output += `${key}: ${emergencyHelplines[key]}<br>`;
+        }
+
+        document.getElementById("output").innerHTML = output;
+    }
+</script>
+
+</body>
+</html>
