@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brain Games</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .game-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .game-card h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .game-card p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .game-card a {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .game-card a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 Brain Games for Mental Wellness</h1>
+
+    <div class="games-grid">
+
+        <div class="game-card">
+            <h2>🧩 Sudoku</h2>
+            <p>Improve concentration and logical thinking.</p>
+            {% comment %} <a href="{% url 'sudoku' %}">Play Sudoku</a> {% endcomment %}
+        </div>
+
+        <div class="game-card">
+            <h2>✋✊✌️ Stone Paper Scissors</h2>
+            <p>A fun reaction-based classic game.</p>
+            {% comment %} <a href="{% url 'sps' %}">Play Now</a> {% endcomment %}
+        </div>
+
+        <div class="game-card">
+            <h2>🧠 Memory Game</h2>
+            <p>Boost memory by matching similar cards.</p>
+            {% comment %} <a href="{% url 'memory' %}">Start Game</a> {% endcomment %}
+        </div>
+
+        <div class="game-card">
+            <h2>🔤 Word Match</h2>
+            <p>Match related words to enhance vocabulary and memory.</p>
+            {% comment %} <a href="{% url 'word_match' %}">Play Word Match</a> {% endcomment %}
+        </div>
+
+    </div>
+
+</body>
+</html>
+{% comment %}  {% endcomment %}
