@@ -1,5 +1,4 @@
 from django.contrib import admin
-from .models import Medicine, RoutineCheck
+from .models import Medicine
 
 admin.site.register(Medicine)
-admin.site.register(RoutineCheck)
