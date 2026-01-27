@@ -19,7 +19,7 @@
   <nav>
     <a href="/">Home</a>
     <a href="#">Medicines</a>
-    <a href="#">Games</a>
+    
     <a href="#">Emergency</a>
     <a href="#">Contact</a>
   </nav>
@@ -34,7 +34,9 @@
 
   <section class="features">
     <div class="feature-box">
-      <h3>🩺 Medicine Reminders</h3>
+      <!-- <h3>🩺 Medicine Reminders</h3>  -->
+      <a href={% url 'medicines' %}>🎮 Medicine Reminders</a>
+      
       <p>Never miss medicines or doctor appointments with voice alerts.</p>
     </div>
     <div class="feature-box">
@@ -42,7 +44,9 @@
       <p>One-tap SOS connected to nearby hospitals and caregivers.</p>
     </div>
     <div class="feature-box">
-      <h3>🎮 Brain Games</h3>
+      <a href={% url 'games' %}>🎮 Brain Games</a>
+      {% comment %} <h3></h3> {% endcomment %}
+
       <p>Sudoku, crossword & memory games for mental wellness.</p>
     </div>
     <div class="feature-box">

@@ -1,1 +1,1 @@
-alert("Care360 JS Loaded Successfully");
+// alert("Care360 JS Loaded Successfully");

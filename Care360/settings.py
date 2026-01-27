@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "Care360_homepage_be",
+    'medicines',
 ]
 
 MIDDLEWARE = [
