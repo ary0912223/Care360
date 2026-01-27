@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+{% block title %}Medicines | Care360{% endblock %}
+
+{% block content %}
+
+<style>
+/* ===== MEDICINE PAGE STYLES ===== */
+
+.medicine-page {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.medicine-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.medicine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.medicine-column {
+  background: #f7efe6;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.medicine-column h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #4a2c1f;
+}
+
+.medicine-card {
+  background: #ffffff;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.medicine-card h4 {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: #4a2c1f;
+}
+
+.medicine-card p {
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+.low-stock {
+  color: #c62828;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-taken {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-skipped {
+  background-color: #c62828;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-delete {
+  background-color: #555;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.empty-text {
+  text-align: center;
+  color: #777;
+}
+
+/* ===== MODAL STYLES ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: white;
+  margin: 20% auto;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+/* Mobile fallback */
+@media (max-width: 900px) {
+  .medicine-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="medicine-page">
+
+  <div class="medicine-header">
+    <h2>💊 Daily Medicine Schedule</h2>
+    <a href="{% url 'add_medicine' %}">
+      <button class="btn-taken">➕ Add Medicine</button>
+    </a>
+  </div>
+
+  <div class="medicine-grid">
+
+    <!-- MORNING -->
+    <div class="medicine-column">
+      <h3>🌞 Morning</h3>
+      {% for dose in morning_doses %}
+        <div class="medicine-card">
+          <h4>{{ dose.medicine.name }}</h4>
+          <p>Dosage: {{ dose.medicine.dosage }}</p>
+          <p>📦 Stock: {{ dose.medicine.stock }}</p>
+
+          {% if dose.medicine.stock <= dose.medicine.low_stock_alert %}
+            <p class="low-stock">⚠ Low stock – refill soon</p>
+          {% endif %}
+
+          <div class="actions">
+            <a href="{% url 'mark_taken' dose.id %}">
+              <button class="btn-taken">✅ Taken</button>
+            </a>
+            <a href="{% url 'mark_skipped' dose.id %}">
+              <button class="btn-skipped">❌ Skipped</button>
+            </a>
+            <button type="button"
+                    class="btn-delete"
+                    onclick="openDeleteModal('{{ dose.medicine.id }}', '{{ dose.medicine.name }}')">
+              🗑️ Remove
+            </button>
+          </div>
+        </div>
+      {% empty %}
+        <p class="empty-text">No morning medicines</p>
+      {% endfor %}
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="medicine-column">
+      <h3>🌤️ Afternoon</h3>
+      {% for dose in afternoon_doses %}
+        <div class="medicine-card">
+          <h4>{{ dose.medicine.name }}</h4>
+          <p>Dosage: {{ dose.medicine.dosage }}</p>
+          <p>📦 Stock: {{ dose.medicine.stock }}</p>
+
+          {% if dose.medicine.stock <= dose.medicine.low_stock_alert %}
+            <p class="low-stock">⚠ Low stock – refill soon</p>
+          {% endif %}
+
+          <div class="actions">
+            <a href="{% url 'mark_taken' dose.id %}">
+              <button class="btn-taken">✅ Taken</button>
+            </a>
+            <a href="{% url 'mark_skipped' dose.id %}">
+              <button class="btn-skipped">❌ Skipped</button>
+            </a>
+            <button type="button"
+                    class="btn-delete"
+                    onclick="openDeleteModal('{{ dose.medicine.id }}', '{{ dose.medicine.name }}')">
+              🗑️ Remove
+            </button>
+          </div>
+        </div>
+      {% empty %}
+        <p class="empty-text">No afternoon medicines</p>
+      {% endfor %}
+    </div>
+
+    <!-- NIGHT -->
+    <div class="medicine-column">
+      <h3>🌙 Night</h3>
+      {% for dose in night_doses %}
+        <div class="medicine-card">
+          <h4>{{ dose.medicine.name }}</h4>
+          <p>Dosage: {{ dose.medicine.dosage }}</p>
+          <p>📦 Stock: {{ dose.medicine.stock }}</p>
+
+          {% if dose.medicine.stock <= dose.medicine.low_stock_alert %}
+            <p class="low-stock">⚠ Low stock – refill soon</p>
+          {% endif %}
+
+          <div class="actions">
+            <a href="{% url 'mark_taken' dose.id %}">
+              <button class="btn-taken">✅ Taken</button>
+            </a>
+            <a href="{% url 'mark_skipped' dose.id %}">
+              <button class="btn-skipped">❌ Skipped</button>
+            </a>
+            <button type="button"
+                    class="btn-delete"
+                    onclick="openDeleteModal('{{ dose.medicine.id }}', '{{ dose.medicine.name }}')">
+              🗑️ Remove
+            </button>
+          </div>
+        </div>
+      {% empty %}
+        <p class="empty-text">No night medicines</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- DELETE MODAL -->
+<div id="deleteModal" class="modal">
+  <div class="modal-content">
+    <h2>⚠️ Remove Medicine</h2>
+    <p>Are you sure you want to remove:</p>
+    <p><strong id="medicineName"></strong></p>
+    <p>This will stop reminders and remove history.</p>
+
+    <form id="deleteForm" method="post"
+      data-url-template="{% url 'delete_medicine' 0 %}">
+
+      {% csrf_token %}
+      <button type="submit" class="btn-skipped">🗑️ Delete</button>
+      <button type="button" onclick="closeDeleteModal()">❌ Cancel</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openDeleteModal(id, name) {
+  document.getElementById('medicineName').innerText = "💊 " + name;
+
+  const form = document.getElementById('deleteForm');
+  const baseUrl = form.dataset.urlTemplate.replace('/0/', `/${id}/`);
+  form.action = baseUrl;
+
+  document.getElementById('deleteModal').style.display = 'block';
+}
+
+function closeDeleteModal() {
+  document.getElementById('deleteModal').style.display = 'none';
+}
+</script>
+
+
+{% endblock %}

@@ -1,5 +1,5 @@
-from django.apps import AppConfig
+# from django.apps import AppConfig
 
 
-class MedicinesConfig(AppConfig):
-    name = 'medicines'
+# class MedicinesConfig(AppConfig):
+#     name = 'medicines'
