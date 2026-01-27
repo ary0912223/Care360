@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gas Timer Alarm</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding-top: 60px;
+        }
+        .box {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            width: 90%;
+        }
+        button {
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>🔥 Gas Timer</h2>
+        <p>Enter time in minutes</p>
+
+        <input type="number" id="time">
+
+        <button onclick="startTimer()">Start</button>
+
+        <p id="msg"></p>
+
+        <audio id="alarm">
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3">
+        </audio>
+    </div>
+
+<script>
+function startTimer() {
+    let minutes = document.getElementById("time").value;
+    if (minutes <= 0) {
+        alert("Enter valid time");
+        return;
+    }
+
+    document.getElementById("msg").innerHTML = "Timer Started ⏳";
+
+    setTimeout(function(){
+        document.getElementById("alarm").play();
+        alert("⚠ GAS ALERT! Check gas!");
+        document.getElementById("msg").innerHTML = "ALERT 🚨";
+    }, minutes * 60000);
+}
+</script>
+</body>
+</html>
