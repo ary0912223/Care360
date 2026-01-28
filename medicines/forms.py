@@ -1,12 +1,13 @@
-from django import forms
-from .models import Medicine
+# from django import forms
+# from .models import Medicine
 
-class MedicineForm(forms.ModelForm):
-    class Meta:
-        model = Medicine
-        fields = [
-            'name',
-            'reminder_time',
-            'total_tablets',
-            'tablets_per_dose'
-        ]
+# class MedicineForm(forms.ModelForm):
+#     class Meta:
+#         model = Medicine
+#         fields = [
+#             'name',
+#             'total_stock',
+#             'daily_usage',
+#             'reminder_time',
+#             'low_stock_alert'
+#         ]

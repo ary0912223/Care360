@@ -1,37 +1,91 @@
-from django.shortcuts import render
-from datetime import datetime
-from .models import Medicine, RoutineCheck
+from django.utils import timezone
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Medicine, MedicineLog, MedicineDose
 
-def medicine_dashboard(request):
-    current_time = datetime.now().time().replace(second=0, microsecond=0)
+def delete_medicine(request, medicine_id):
+    medicine = get_object_or_404(Medicine, id=medicine_id)
 
-    medicines = Medicine.objects.all()
-    routine_checks = RoutineCheck.objects.all()
+    if request.method == "POST":
+        medicine.delete()
+        return redirect('medicine_list')
 
-def medicine_dashboard(request):
-    return render(request, 'medicine_dashboard.html')
+    return render(request, 'medicines/confirm_delete.html', {
+        'medicine': medicine
+    })
+
+def add_medicine(request):
+    if request.method == 'POST':
+
+        medicine = Medicine.objects.create(
+            name=request.POST['name'],
+            dosage=request.POST['dosage'],
+            stock=request.POST['stock'],
+            low_stock_alert=request.POST['low_stock_alert'],
+        )
+
+        times = request.POST.getlist('times')  # checkbox values
+
+        for time in times:
+            MedicineDose.objects.create(
+                medicine=medicine,
+                time_of_day=time,
+                frequency='daily'
+            )
+
+        return redirect('medicine_list')
+
+    return render(request, 'medicines/add_medicine.html')
 
 def medicine_list(request):
-    medicines = Medicine.objects.all()
-    return render(request, 'medicine_list.html', {'medicines': medicines})
+    morning_doses = MedicineDose.objects.filter(time_of_day='morning')
+    afternoon_doses = MedicineDose.objects.filter(time_of_day='afternoon')
+    night_doses = MedicineDose.objects.filter(time_of_day='night')
 
-def medicine_reminder(request):
-    return render(request, 'Care360_medi.html')
+    context = {
+        'morning_doses': morning_doses,
+        'afternoon_doses': afternoon_doses,
+        'night_doses': night_doses,
+    }
 
-    due_medicines = [
-        m for m in medicines
-       if m.reminder_time.hour == current_time.hour
-        and m.reminder_time.minute == current_time.minute
-    ]
+    return render(request, 'medicines/medicine_list.html', context)
+def mark_taken(request, dose_id):
+    dose = get_object_or_404(MedicineDose, id=dose_id)
+    today = timezone.now().date()
 
-    low_stock = [
-        m for m in medicines
-        if m.total_tablets <= m.low_stock_limit
-    ]
+    # 🔒 SAFETY: prevent double dose on same day
+    already_taken = MedicineLog.objects.filter(
+        medicine_dose=dose,
+        date=today
+    ).exists()
 
-    return render(request, 'medicines.html', {
-        'due_medicines': due_medicines,
-        'routine_checks': routine_checks,
-        'low_stock': low_stock,
-        'medicines': medicines
-    })
+    if not already_taken:
+        MedicineLog.objects.create(
+            medicine_dose=dose,
+            status='taken'
+        )
+
+        # reduce stock
+        medicine = dose.medicine
+        if medicine.stock > 0:
+            medicine.stock -= 1
+            medicine.save()
+
+    return redirect('medicine_list')
+
+def mark_skipped(request, dose_id):
+    dose = get_object_or_404(MedicineDose, id=dose_id)
+    today = timezone.now().date()
+
+    # Prevent duplicate skip/taken logs for same dose & day
+    already_logged = MedicineLog.objects.filter(
+        medicine_dose=dose,
+        date=today
+    ).exists()
+
+    if not already_logged:
+        MedicineLog.objects.create(
+            medicine_dose=dose,
+            status='skipped'
+        )
+
+    return redirect('medicine_list')

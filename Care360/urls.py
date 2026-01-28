@@ -19,6 +19,6 @@ from django.urls import path, include
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("Care360_homepage_be.urls")),
-   path('medicines/', include('medicines.urls')),
+    path('medicines/', include('medicines.urls')),
 
 ]

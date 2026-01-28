@@ -1,4 +1,9 @@
-{% load static %}
+
+{% extends 'base.html' %}
+{% block title %}Home| Care360{% endblock %}
+
+{% block content %}{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +16,8 @@
 </head>
 <body>
 
-  <header>
+
+  <!-- <header>
     <h1>Care360</h1>
     <p>Your All-in-One Digital Companion for Senior Citizens</p>
   </header>
@@ -22,7 +28,7 @@
     
     <a href="#">Emergency</a>
     <a href="#">Contact</a>
-  </nav>
+  </nav> -->
 
   <section class="hero">
     <h2>Simple • Safe • Supportive</h2>
@@ -33,12 +39,12 @@
   </section>
 
   <section class="features">
+    <a href="{% url 'medicine_list' %}" class="feature-link">
     <div class="feature-box">
-      <!-- <h3>🩺 Medicine Reminders</h3>  -->
-      <a href={% url 'medicines' %}>🎮 Medicine Reminders</a>
-      
-      <p>Never miss medicines or doctor appointments with voice alerts.</p>
+        <h3>🩺 Medicine Reminders</h3>
+        <p>Never miss medicines or doctor appointments with voice alerts.</p>
     </div>
+    </a>
     <div class="feature-box">
       <h3>☎ Emergency Help</h3>
       <p>One-tap SOS connected to nearby hospitals and caregivers.</p>
@@ -69,3 +75,4 @@
   <script src="{% static 'Care360/Care360.js' %}"></script>
 </body>
 </html>
+{% endblock %}
