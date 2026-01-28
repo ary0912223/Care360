@@ -6,7 +6,13 @@ body {
   background-color: #f9f6f2;
   color: #333;
 }
-
+a,
+a:visited,
+a:hover,
+a:active {
+    text-decoration: none;
+    color: black; /* or any color you want */
+}
 header {
   background-color: #8d5a3b;
   color: white;
