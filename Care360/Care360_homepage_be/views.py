@@ -8,3 +8,11 @@ def games(request):
     return render(request, 'care360_games.html')
 #def medicines(request):
   #  return render(request, 'Care360_medi.html')
+def rps(request):
+    return render(request, 'rps.html') 
+def sudoku(request):
+    return render(request, 'sudoku.html')
+def guessthenum(request):
+    return render(request, 'guessthenum.html')
+def tictactoe(request):
+    return render(request, 'tictaktoe.html')

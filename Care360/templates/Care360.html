@@ -10,6 +10,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Care360 – Elderly Care Platform</title>
+  
 
   <!-- CSS -->
   <link rel="stylesheet" href="{% static 'Care360/Care360.css' %}">
@@ -50,7 +51,8 @@
       <p>One-tap SOS connected to nearby hospitals and caregivers.</p>
     </div>
     <div class="feature-box">
-      <a href={% url 'games' %}>🎮 Brain Games</a>
+      <a href="{% url 'games' %}">🎮 Brain Games</a>
+
       {% comment %} <h3></h3> {% endcomment %}
 
       <p>Sudoku, crossword & memory games for mental wellness.</p>
